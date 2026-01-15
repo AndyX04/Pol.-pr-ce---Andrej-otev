@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WWW Projects – Andrej Žotev</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <nav>
+                <a href="index.html">HOME</a>
+                <a href="about.html">ABOUT</a>
+                <a href="www.html" class="active">WWW PROJECTS</a>
+                <a href="dim.html">DIM</a>
+                <a href="extra.html">STUDENT COMPANY</a>
+            </nav>
+            
+        </div>
+    </header>
+
+    <main class="www-section vertical-layout">
+        
+        <div class="subject-intro">
+            <div class="title-wrapper">
+                <img src="img/deco-hero.png" class="title-bg" alt="">
+                <h1>WWW PROJECTS</h1>
+            </div>
+            <div class="subject-description">
+                <h3>O předmětu</h3>
+                <p>
+                    Tento předmět jsem absolvoval ve všech 4 ročnících. Zaměřovali jsme se na tvorbu 
+                    moderních webových stránek, od čistého HTML/CSS až po redakční systémy.
+                    Zde jsou mé vybrané práce, které ukazují můj progress.
+                </p>
+            </div>
+        </div>
+
+        <article class="project-block">
+            <div class="project-info">
+                <h2>Fotbalový klub Levski</h2>
+                <p class="meta-info"> 
+                    <span class="label">TECH:</span> HTML, CSS
+                </p>
+                <p class="description">
+                    Cílem bylo vytvořit 
+                    jednoduchou webovou stranku pro fotbalový klub. Musel jsem dbát na responzivitu a čistý kód."
+                </p>
+            </div>
+
+      <div class="project-gallery">
+                
+                <div class="gallery-item" onclick="openLightbox(this, 'Detail hlavičky webu - ukázka menu')">
+                    <img src="img/levski-hlavni.PNG" >
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox(this, 'Sekce o nás s fotkami')">
+                    <img src="img/levski_tabulka.PNG" >
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox(this, 'Patička a kontaktní formulář')">
+                    <img src="img/levski_shop.PNG" >
+                </div>
+
+            </div>
+
+            <div class="project-action">
+                <a href="Projekty-www/Levski - prvák/html/html.webovka.html" target="_blank" class="btn-main small-btn">
+                    OTEVŘÍT WEB <i class="fas fa-external-link-alt"></i>
+                </a>
+            </div>
+        </article>
+
+        <hr class="divider"> <article class="project-block">
+            <div class="project-info">
+                <h2>Hotel</h2>
+                <p class="meta-info">
+                    <span class="label">TECH:</span> HTML, CSS, JavaScript, php
+                </p>
+                <p class="description">
+                    Navrhoval jsem web pro hotelovou stránku. Důraz byl kladen na uživatelskou přívětivost (UX).
+                </p>
+            </div>
+
+         <div class="project-gallery">
+                
+                <div class="gallery-item" onclick="openLightbox(this, 'Detail hlavičky webu - ukázka menu')">
+                    <img src="img/hotel_hlavni.PNG" >
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox(this, 'Sekce o nás s fotkami')">
+                    <img src="img/hotel_recenze.PNG" >
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox(this, 'Patička a kontaktní formulář')">
+                    <img src="img/hotel_pokoje.PNG" >
+                </div>
+
+            </div>
+
+            <div class="project-action">
+                <a href="Projekty-www/hotel-web/index.html" class="btn-main small-btn">OTEVŘÍT WEB <i class="fas fa-external-link-alt"></i></a>
+            </div>
+        </article>
+        <hr class="divider"> <article class="project-block">
+            <div class="project-info">
+                <h2>Autoškola</h2>
+                <p class="meta-info"> 
+                    <span class="label">TECH:</span> HTML, CSS,
+                </p>
+                <p class="description">
+                    Zde jsem dělal web pro fiktivní autoškolu.
+                </p>
+            </div>
+
+            <div class="project-gallery">
+                
+                <div class="gallery-item" onclick="openLightbox(this, 'Popis prvního náhledu')">
+                    <img src="img/auto_hlavni.PNG" >
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox(this, 'Popis druhého náhledu')">
+                     <img src="img/auto_cenik.PNG" >
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox(this, 'Popis třetího náhledu')">
+                     <img src="img/auto_kontakty.PNG" >
+                </div>
+
+            </div>
+
+            <div class="project-action">
+                <a href="Projekty-www/Autoškola - třeťák/homeP.html" target="_blank" class="btn-main small-btn">
+                    OTEVŘÍT WEB <i class="fas fa-external-link-alt"></i>
+                </a>
+            </div>
+        </article>
+
+        </main>
+
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="close-btn">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+        <div id="caption"></div>
+    </div>
+
+    <script>
+        function openLightbox(element, text) {
+            // Získáme src obrázku (nebo placeholder text, pokud nemáš img)
+            var lightbox = document.getElementById("lightbox");
+            var lightboxImg = document.getElementById("lightbox-img");
+            var captionText = document.getElementById("caption");
+            
+            // Pokud je uvnitř IMG tag, použijeme jeho src
+            var imgTag = element.querySelector('img');
+            if (imgTag) {
+                lightboxImg.src = imgTag.src;
+                lightboxImg.style.display = "block";
+            } else {
+                // Pokud je tam jen placeholder div, neukážeme nic (nebo placeholder)
+                // Pro teď to necháme tak, že to funguje hlavně s <img>
+                lightboxImg.style.display = "none"; 
+                alert("Zatím tu nemáš vložený obrázek (<img> tag), brácho!");
+                return;
+            }
+
+            captionText.innerHTML = text;
+            lightbox.style.display = "block";
+        }
+
+        function closeLightbox() {
+            document.getElementById("lightbox").style.display = "none";
+        }
+    </script>
+
+     <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Andrej Žotev</h3>
+                <p class="footer-desc">Student, Web Designer based in Prague.</p>
+                <a href="mailto:andrejzotev718@gmail.com" class="footer-mail">andrejzotev718@gmail.com</a>
+            </div>
+            <div class="footer-col">
+                <h4>Menu</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="www.html">WWW Projects</a></li>
+                    <li><a href="dim.html">DIM</a></li>
+                    <li><a href="extra.html">Student Company</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <div class="footer-socials">
+                    <a href="https://www.instagram.com/andy4liverpool/"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/andrej-%C5%BEotev-08384327a/"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Andrej Žotev. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
